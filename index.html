@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranco Lepardo | Portfolio</title>
+  <meta name="description" content="Pranco Lepardo: BSIT student portfolio">
+  <meta name="theme-color" content="#05010a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-in">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true">P</span><span>Pranco Lepardo</span></a>
+      <input type="checkbox" id="nav-check" class="nav-check" aria-label="Open menu">
+      <label for="nav-check" class="nav-toggle" aria-hidden="true"><span></span></label>
+      <nav aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Welcome, I'm</p>
+          <h1>Pranco Lepardo</h1>
+          <p class="hero-headline">BSIT</p>
+          <p class="hero-sub">this is my personal portfolio</p>
+          <div class="actions">
+            <a class="btn solid" href="#projects">See my projects</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="static/img/hero.png" alt="Portfolio artwork">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="wrap">
+        <header class="section-head"><p class="kicker">About</p><h2>About me</h2></header>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>I'm studying information technology and aiming to become a cybersecurity professional. I learn by building: voice assistants, web apps, and a Linux setup I keep tuning until it feels right.</p>
+            <p>I like understanding how systems fit together, which is also why I want to learn how to protect them.</p>
+          </div>
+          <dl class="facts reveal">
+            <dt>Studying</dt><dd>Information Technology, 3rd year</dd>
+            <dt>Based in</dt><dd>The Philippines</dd>
+            <dt>Goal</dt><dd>Cybersecurity professional</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="wrap">
+        <header class="section-head"><p class="kicker">Skills</p><h2>What I work with</h2></header>
+        <div class="skill-grid">
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">Linux</span><span class="skill-level">Intermediate</span></div><div class="bar" role="img" aria-label="Linux: Intermediate"><span style="width: 39%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">Windows troubleshooting</span><span class="skill-level">Proficient</span></div><div class="bar" role="img" aria-label="Windows troubleshooting: Proficient"><span style="width: 69%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">React</span><span class="skill-level">Beginner</span></div><div class="bar" role="img" aria-label="React: Beginner"><span style="width: 4%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">Web Design</span><span class="skill-level">Proficient</span></div><div class="bar" role="img" aria-label="Web Design: Proficient"><span style="width: 74%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">Programming</span><span class="skill-level">Beginner</span></div><div class="bar" role="img" aria-label="Programming: Beginner"><span style="width: 27%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">Graphic Visual Design</span><span class="skill-level">Intermediate</span></div><div class="bar" role="img" aria-label="Graphic Visual Design: Intermediate"><span style="width: 62%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">c#</span><span class="skill-level">Beginner</span></div><div class="bar" role="img" aria-label="c#: Beginner"><span style="width: 30%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">Social Skills</span><span class="skill-level">Proficient</span></div><div class="bar" role="img" aria-label="Social Skills: Proficient"><span style="width: 75%"></span></div></div>
+          <div class="skill reveal"><div class="skill-top"><span class="skill-name">Technical Skills</span><span class="skill-level">Intermediate</span></div><div class="bar" role="img" aria-label="Technical Skills: Intermediate"><span style="width: 50%"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section alt">
+      <div class="wrap">
+        <header class="section-head"><p class="kicker">Work</p><h2>Projects</h2></header>
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-cover" aria-hidden="true"><span>N</span></div>
+            <div class="project-body"><h3>Nova</h3><p>A voice-controlled personal AI assistant for Windows. Speak a command and it handles the task.</p><ul class="tags"><li>Voice control</li><li>AI</li><li>Windows</li></ul></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-cover" aria-hidden="true"><span>T</span></div>
+            <div class="project-body"><h3>Trebor</h3><p>A React app for running pickleball open play: managing players and courts so games keep moving.</p><ul class="tags"><li>React</li><li>Web App</li></ul></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-cover" aria-hidden="true"><span>C</span></div>
+            <div class="project-body"><h3>Calculator</h3><p>This is a simple activity from a course that i take</p><a class="project-link" href="https://github.com/pranco26/Activity4_Calculator_Lepardo_-Pranco" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">&#8599;</span></a><ul class="tags"><li>c#</li></ul></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-cover" aria-hidden="true"><span>B</span></div>
+            <div class="project-body"><h3>Bank statement</h3><p>A simple bank statement system that i do as a simple activity</p><a class="project-link" href="https://github.com/pranco26/Activity7_Lepardo_BankSystem" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">&#8599;</span></a><ul class="tags"><li>c#</li></ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <h2>Let's talk</h2>
+          <p>Open to internships, collaborations, and conversations about security and building things.</p>
+          <div class="actions center">
+            <a class="btn solid" href="mailto:prancolepardo26@gmail.com">Email me</a>
+            <a class="btn" href="https://github.com/pranco26" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">&copy; <span data-year>2026</span> Pranco Lepardo</div></footer>
+  <script src="static/fx.js" defer></script>
+</body>
+</html>
