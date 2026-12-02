@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create account | {{ s.name }}{% endblock %}
+{% block body_class %}page{% endblock %}
+{% block content %}
+<main id="content" class="narrow">
+  <h1 class="page-title">Create account</h1>
+  <form class="card form" method="post">
+    {{ csrf_input() }}
+    <label>Username <input type="text" name="username" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required autofocus></label>
+    <label>Password <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+    <button class="btn solid" type="submit">Create account</button>
+    <p class="hint">Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p>
+  </form>
+</main>
+{% endblock %}

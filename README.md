@@ -1,0 +1,65 @@
+# Personal Portfolio
+
+A personal portfolio website built with Flask and SQLite. Visitors can browse my projects, skills and background. I log in as admin to manage everything from the browser, with no code changes needed.
+
+**Stack:** Python, Flask, SQLite, HTML/CSS, a little vanilla JavaScript
+
+## Features
+- **Public site:** home, about, skills, projects and contact sections, responsive on phones and desktops
+- **Admin area:** add, edit and delete projects (with screenshots), edit skills and levels, change site text, links and photo, change the admin password
+- **Background music:** upload a track in the admin area; visitors can pause it and change the volume
+- **Accounts:** admin and visitor logins
+- **Security basics:** hashed passwords, CSRF protection on every form, login rate limiting, validated file uploads (type, size and contents), admin-only routes
+
+## Getting started
+You need Python 3.10 or newer.
+
+```bash
+# 1. Create and activate a virtual environment
+python -m venv venv
+venv\Scripts\activate          # Windows
+source venv/bin/activate       # macOS / Linux
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Run the site
+python app.py
+```
+
+Open http://127.0.0.1:5000
+
+On the first run the terminal prints the admin login (`admin` plus a random password).
+To choose your own password instead, set it before the first run:
+
+```bash
+set ADMIN_PASSWORD=your-long-password          # Windows (cmd)
+$env:ADMIN_PASSWORD="your-long-password"       # Windows (PowerShell)
+export ADMIN_PASSWORD=your-long-password       # macOS / Linux
+```
+
+Then go to `/login`, sign in, and use the **Admin** link in the menu.
+
+## Project structure
+```
+app.py            Flask app: routes, login, admin, uploads
+templates/        HTML pages (Jinja)
+static/           style.css, fx.js, music.js, images
+static/uploads/   files uploaded from the admin area (not in git)
+portfolio.db      SQLite database, created on first run (not in git)
+```
+
+## Deploying
+`python app.py` is only for development. For a public site, run behind a production server such as gunicorn or waitress, and set:
+
+- `SECRET_KEY` to a long random value
+- `HTTPS=1` once the site is served over HTTPS
+
+Back up `portfolio.db` and `static/uploads/`, since they hold all your content.
+
+## Notes
+- `portfolio.db`, `.secret_key` and `static/uploads/` are ignored by git on purpose. Never commit them.
+- Only upload music and images you have the rights to use.
+
+## Author
+Pranco Lepardo, BSIT student at FEU Cavite, aiming for a career in cybersecurity.

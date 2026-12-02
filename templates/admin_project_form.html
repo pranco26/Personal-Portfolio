@@ -1,0 +1,19 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ 'Edit' if project else 'Add' }} project | Admin{% endblock %}
+{% block admin %}
+<h1 class="page-title">{{ 'Edit project' if project else 'Add project' }}</h1>
+<form class="card form" method="post" enctype="multipart/form-data">
+  {{ csrf_input() }}
+  <label>Title <input type="text" name="title" maxlength="120" required value="{{ request.form.get('title', project.title if project else '') }}"></label>
+  <label>Description <textarea name="description" rows="4" maxlength="1000" required>{{ request.form.get('description', project.description if project else '') }}</textarea></label>
+  <label>Tags <input type="text" name="tags" placeholder="React, Web App" value="{{ request.form.get('tags', project.tags if project else '') }}"><span class="hint">Separate with commas.</span></label>
+  <label>Link (optional) <input type="url" name="link" placeholder="https://github.com/you/project" value="{{ request.form.get('link', project.link if project else '') }}"></label>
+  <label>Screenshot (optional) <input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif"><span class="hint">PNG, JPG, WEBP or GIF, up to 5 MB.</span></label>
+  {% if project and project.image %}
+    <div class="current"><img class="thumb" src="{{ url_for('static', filename='uploads/' + project.image) }}" alt="Current screenshot">
+    <label class="check"><input type="checkbox" name="remove_image" value="1"> Remove current screenshot</label></div>
+  {% endif %}
+  <div class="actions"><button class="btn solid" type="submit">{{ 'Save changes' if project else 'Add project' }}</button>
+  <a class="btn outline" href="{{ url_for('admin_projects') }}">Cancel</a></div>
+</form>
+{% endblock %}

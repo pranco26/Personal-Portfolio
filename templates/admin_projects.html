@@ -1,0 +1,19 @@
+{% extends "admin_base.html" %}
+{% block title %}Projects | Admin{% endblock %}
+{% block admin %}
+<div class="row-head"><h1 class="page-title">Projects</h1><a class="btn solid" href="{{ url_for('project_new') }}">Add project</a></div>
+{% for p in projects %}
+<div class="card item">
+  {% if p.image %}<img class="thumb" src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="">{% endif %}
+  <div class="grow"><h3>{{ p.title }}</h3><p>{{ p.description }}</p>
+    <ul class="tags">{% for t in p.tags|taglist %}<li>{{ t }}</li>{% endfor %}</ul></div>
+  <div class="item-actions">
+    <a class="btn outline small" href="{{ url_for('project_edit', pid=p.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('project_delete', pid=p.id) }}" onsubmit="return confirm('Delete {{ p.title|e }}? This cannot be undone.')">
+      {{ csrf_input() }}<button class="btn danger small" type="submit">Delete</button></form>
+  </div>
+</div>
+{% else %}
+<p class="empty">No projects yet. Add one and it shows up on your home page.</p>
+{% endfor %}
+{% endblock %}

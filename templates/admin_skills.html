@@ -1,0 +1,22 @@
+{% extends "admin_base.html" %}
+{% block title %}Skills | Admin{% endblock %}
+{% block admin %}
+<h1 class="page-title">Skills</h1>
+{% for sk in skills %}
+<div class="card item skill-row">
+  <form method="post" class="inline-form">
+    {{ csrf_input() }}<input type="hidden" name="id" value="{{ sk.id }}">
+    <label>Name <input type="text" name="name" maxlength="60" value="{{ sk.name }}" required></label>
+    <label>Level (0-100) <input type="number" name="level" min="0" max="100" value="{{ sk.level }}" required></label>
+    <button class="btn outline small" name="action" value="update" type="submit">Save</button>
+    <button class="btn danger small" name="action" value="delete" type="submit" formnovalidate onclick="return confirm('Delete this skill?')">Delete</button>
+  </form>
+</div>
+{% endfor %}
+<form method="post" class="card inline-form add-skill">
+  {{ csrf_input() }}<input type="hidden" name="action" value="add">
+  <label>New skill <input type="text" name="name" maxlength="60" required></label>
+  <label>Level (0-100) <input type="number" name="level" min="0" max="100" value="50" required></label>
+  <button class="btn solid small" type="submit">Add skill</button>
+</form>
+{% endblock %}

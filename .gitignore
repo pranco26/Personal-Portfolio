@@ -1,0 +1,4 @@
+portfolio.db
+.secret_key
+static/uploads/*
+__pycache__/

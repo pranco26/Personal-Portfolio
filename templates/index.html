@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="content">
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">Welcome, I'm</p>
+        <h1>{{ s.name }}</h1>
+        <p class="hero-headline">{{ s.headline }}</p>
+        <p class="hero-sub">{{ s.tagline }}</p>
+        <div class="actions">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      {% if s.photo %}
+      <div class="hero-art custom">
+        <svg class="spark sp1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></svg>
+        <svg class="spark sp2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></svg>
+        <img src="{{ url_for('static', filename='uploads/' + s.photo) }}" alt="Portrait of {{ s.name }}">
+      </div>
+      {% else %}
+      <div class="hero-art"><img src="{{ url_for('static', filename='img/hero.png') }}" alt="Portrait of {{ s.name }}"></div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section id="about" class="section alt">
+    <div class="wrap">
+      <header class="section-head"><p class="kicker">About</p><h2>About me</h2></header>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          {% if s.about_1 %}<p>{{ s.about_1 }}</p>{% endif %}
+          {% if s.about_2 %}<p>{{ s.about_2 }}</p>{% endif %}
+        </div>
+        <dl class="facts reveal">
+          <dt>Studying</dt><dd>{{ s.studying }}</dd>
+          <dt>Based in</dt><dd>{{ s.based_in }}</dd>
+          <dt>Goal</dt><dd>{{ s.goal }}</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="wrap">
+      <header class="section-head"><p class="kicker">Skills</p><h2>What I work with</h2></header>
+      {% if skills %}
+      <div class="skill-grid">
+        {% for sk in skills %}
+        {% set label = 'Beginner' if sk.level < 35 else ('Intermediate' if sk.level < 65 else 'Proficient') %}
+        <div class="skill reveal">
+          <div class="skill-top"><span class="skill-name">{{ sk.name }}</span><span class="skill-level">{{ label }}</span></div>
+          <div class="bar" role="img" aria-label="{{ sk.name }}: {{ label }}"><span style="width: {{ sk.level }}%"></span></div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}<p class="empty">No skills listed yet.</p>{% endif %}
+    </div>
+  </section>
+
+  <section id="projects" class="section alt">
+    <div class="wrap">
+      <header class="section-head"><p class="kicker">Work</p><h2>Projects</h2></header>
+      <div class="project-grid">
+        {% for p in projects %}
+        <article class="project reveal">
+          {% if p.image %}<img class="project-cover" src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="Screenshot of {{ p.title }}" loading="lazy">
+          {% else %}<div class="project-cover" aria-hidden="true"><span>{{ p.title[:1]|upper }}</span></div>{% endif %}
+          <div class="project-body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            {% if p.link %}<a class="project-link" href="{{ p.link }}" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">&#8599;</span></a>{% endif %}
+            <ul class="tags">{% for t in p.tags|taglist %}<li>{{ t }}</li>{% endfor %}</ul>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% if not projects %}
+        <p class="empty">No projects yet.{% if user and user.role == 'admin' %} <a href="{{ url_for('project_new') }}">Add your first project</a>.{% endif %}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2>{{ s.contact_title }}</h2>
+        <p>{{ s.contact_text }}</p>
+        <div class="actions center">
+          {% if s.email %}<a class="btn solid" href="mailto:{{ s.email }}">Email me</a>{% endif %}
+          {% if s.github %}<a class="btn" href="{{ s.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+          {% if s.linkedin %}<a class="btn" href="{{ s.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+        </div>
+        {% if not (s.email or s.github or s.linkedin) and user and user.role == 'admin' %}
+          <p class="empty"><a href="{{ url_for('admin_settings') }}">Add your email, GitHub and LinkedIn</a> and the buttons will appear here.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

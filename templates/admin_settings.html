@@ -1,0 +1,33 @@
+{% extends "admin_base.html" %}
+{% block title %}Site info | Admin{% endblock %}
+{% block admin %}
+<h1 class="page-title">Site info</h1>
+<form class="card form" method="post" enctype="multipart/form-data">
+  {{ csrf_input() }}
+  {% for key, label, kind, default in fields %}
+    {% set val = request.form.get(key, s[key]) %}
+    <label>{{ label }}
+      {% if kind == 'area' %}<textarea name="{{ key }}" rows="3" maxlength="1000">{{ val }}</textarea>
+      {% else %}<input type="{{ 'email' if kind == 'email' else 'url' if kind == 'url' else 'text' }}" name="{{ key }}" maxlength="300" value="{{ val }}">{% endif %}
+    </label>
+  {% endfor %}
+  <label>Your photo<input type="file" name="photo" accept="image/png,image/jpeg,image/webp,image/gif">
+    <span class="hint">A cut-out PNG with a transparent background looks best. Until you upload one, the photo from your design is used.</span></label>
+  {% if s.photo %}<label class="check"><input type="checkbox" name="remove_photo" value="1"> Remove uploaded photo (go back to the design photo)</label>{% endif %}
+  <label>Background music<input type="file" name="music" accept="audio/mpeg,audio/ogg,audio/wav,audio/mp4,.mp3,.ogg,.wav,.m4a">
+    <span class="hint">MP3, OGG, WAV or M4A, up to 15 MB. It plays quietly in the background and visitors can pause it. Only upload music you have the rights to use.</span></label>
+  {% if s.music %}
+    <audio controls preload="none" src="{{ url_for('static', filename='uploads/' + s.music) }}" style="width:100%"></audio>
+    <label class="check"><input type="checkbox" name="remove_music" value="1"> Remove the music</label>
+  {% endif %}
+  <div class="actions"><button class="btn solid" type="submit">Save changes</button></div>
+</form>
+
+<h2 class="sub">Change password</h2>
+<form class="card form" method="post" action="{{ url_for('admin_password') }}">
+  {{ csrf_input() }}
+  <label>Current password <input type="password" name="current_password" autocomplete="current-password" required></label>
+  <label>New password <input type="password" name="new_password" autocomplete="new-password" minlength="8" required></label>
+  <div class="actions"><button class="btn outline" type="submit">Change password</button></div>
+</form>
+{% endblock %}

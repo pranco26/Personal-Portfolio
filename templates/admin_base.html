@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body_class %}page{% endblock %}
+{% block content %}
+<main id="content" class="admin">
+  <nav class="tabs" aria-label="Admin">
+    <a href="{{ url_for('admin_projects') }}" {% if request.endpoint in ('admin_projects','project_new','project_edit') %}class="on"{% endif %}>Projects</a>
+    <a href="{{ url_for('admin_skills') }}" {% if request.endpoint == 'admin_skills' %}class="on"{% endif %}>Skills</a>
+    <a href="{{ url_for('admin_settings') }}" {% if request.endpoint == 'admin_settings' %}class="on"{% endif %}>Site info</a>
+  </nav>
+  {% block admin %}{% endblock %}
+</main>
+{% endblock %}
