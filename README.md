@@ -49,17 +49,16 @@ static/uploads/   files uploaded from the admin area (not in git)
 portfolio.db      SQLite database, created on first run (not in git)
 ```
 
-## Deploying on GitHub Pages
+## Deploying with a working login
 
-The root `index.html` is a static version of the public portfolio. To publish it:
+GitHub Pages only serves static files and cannot run this Flask app's login, admin dashboard, database, or uploads. Deploy the Flask app to Render to use those features:
 
-1. Push the project to GitHub.
-2. Open the repository's **Settings > Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the branch containing `index.html` and choose `/(root)`, then save.
-5. Open the Pages URL shown in Settings > Pages after the deployment finishes.
+1. Push this project to GitHub.
+2. In Render, choose **New > Blueprint** and connect this repository.
+3. Review and apply the `pranco-portfolio` service from `render.yaml`.
+4. After the first deploy, check the service logs for the generated admin password, then visit `/login` on the Render service URL.
 
-GitHub Pages only serves static files. The hosted page does not run Flask, SQLite, login, the admin dashboard, or file uploads. Update the public content directly in `index.html`; uploaded files in `static/uploads/` are ignored by git and are not published. The Flask app remains available for local development with `python app.py`.
+The Blueprint uses Gunicorn, generates a `SECRET_KEY`, and sets `HTTPS=1` for secure session cookies. The free service has temporary storage, so the SQLite database and uploaded files may be lost after a restart or redeploy. Use persistent storage for content you need to keep.
 
 ## Notes
 - `portfolio.db`, `.secret_key` and `static/uploads/` are ignored by git on purpose. Never commit the database or secret key.
